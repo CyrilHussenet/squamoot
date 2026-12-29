@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Total Komoot</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 32px 16px; text-align: center; background: #f5f6f4; color: #1b2218; }
+    .km { font-size: 3.5rem; font-weight: 800; color: #60911a; margin: 12px 0; }
+    .meta { color: #555; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="meta">Cumul Komoot</div>
+  <div id="km" class="km">...</div>
+  <div id="meta" class="meta">Chargement</div>
+  <script>
+    fetch("./totals.json", { cache: "no-store" })
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById("km").textContent = `${d.total_km} km`;
+        document.getElementById("meta").textContent = `${d.tours_count} sorties · ${d.total_elevation_up_m} m D+`;
+      })
+      .catch(() => {
+        document.getElementById("km").textContent = "Erreur";
+        document.getElementById("meta").textContent = "totals.json introuvable";
+      });
+  </script>
+</body>
+</html>
